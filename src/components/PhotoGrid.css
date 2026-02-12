@@ -1,0 +1,149 @@
+.photo-grid {
+    columns: 3;
+    column-gap: 12px;
+    padding: 0 var(--space-md);
+}
+
+.grid-item {
+    break-inside: avoid;
+    margin-bottom: 12px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative;
+}
+
+.grid-item-inner {
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+
+.grid-placeholder {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+            var(--color-surface) 0%,
+            var(--color-surface-hover) 50%,
+            var(--color-surface) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+    z-index: 1;
+}
+
+.grid-item.loaded .grid-placeholder {
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out);
+}
+
+.grid-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out);
+    position: relative;
+    z-index: 2;
+}
+
+.grid-item.loaded .grid-image {
+    opacity: 1;
+}
+
+.grid-item-inner:hover .grid-image {
+    transform: scale(1.03);
+}
+
+/* Hover overlay */
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.5) 0%,
+            transparent 50%);
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: var(--space-md);
+}
+
+.grid-item-inner:hover .grid-overlay {
+    opacity: 1;
+}
+
+/* Favorite button on image */
+.grid-fav-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out);
+}
+
+.grid-fav-btn:hover {
+    background: rgba(0, 0, 0, 0.6);
+    transform: scale(1.1);
+}
+
+.grid-fav-btn.active {
+    color: var(--color-heart);
+    background: var(--color-heart-bg);
+    animation: heartBeat 0.6s ease-in-out;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .photo-grid {
+        columns: 3;
+        column-gap: 10px;
+    }
+
+    .grid-item {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 768px) {
+    .photo-grid {
+        columns: 2;
+        column-gap: 8px;
+        padding: 0 var(--space-sm);
+    }
+
+    .grid-item {
+        margin-bottom: 8px;
+    }
+
+    .grid-overlay {
+        opacity: 1;
+        background: linear-gradient(to top,
+                rgba(0, 0, 0, 0.3) 0%,
+                transparent 40%);
+    }
+}
+
+@media (max-width: 480px) {
+    .photo-grid {
+        columns: 2;
+        column-gap: 6px;
+    }
+
+    .grid-item {
+        margin-bottom: 6px;
+        border-radius: var(--radius-sm);
+    }
+
+    .grid-item-inner {
+        border-radius: var(--radius-sm);
+    }
+}
